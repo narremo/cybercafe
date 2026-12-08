@@ -1,0 +1,102 @@
+/* ==========================================
+   PrimeTech Cyber Cafe Management System Styles
+   ========================================== */
+
+   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+   :root {
+       --bg-main: #0f172a;       /* Slate 900 */
+       --bg-card: #1e293b;       /* Slate 800 */
+       --bg-input: #0b0f19;      /* Darker Slate */
+       --border-color: #334155;  /* Slate 700 */
+       --accent-indigo: #6366f1; /* Indigo 500 */
+       --accent-emerald: #10b981;/* Emerald 500 */
+       --accent-amber: #f59e0b;  /* Amber 500 */
+       --text-main: #f8fafc;     /* Slate 50 */
+       --text-muted: #94a3b8;    /* Slate 400 */
+   }
+   
+   /* Global Font & Smooth Scrolling */
+   body {
+       font-family: 'Plus Jakarta Sans', sans-serif;
+       background-color: var(--bg-main);
+       color: var(--text-main);
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+       scroll-behavior: smooth;
+   }
+   
+   /* Custom Scrollbar */
+   ::-webkit-scrollbar {
+       width: 8px;
+       height: 8px;
+   }
+   ::-webkit-scrollbar-track {
+       background: var(--bg-main);
+   }
+   ::-webkit-scrollbar-thumb {
+       background: var(--border-color);
+       border-radius: 4px;
+   }
+   ::-webkit-scrollbar-thumb:hover {
+       background: #475569;
+   }
+   
+   /* Card Glow & Glassmorphism Enhancements */
+   .cafe-card {
+       background-color: var(--bg-card);
+       border: 1px solid var(--border-color);
+       border-radius: 1rem;
+       transition: all 0.3s ease;
+   }
+   .cafe-card:hover {
+       border-color: var(--accent-indigo);
+       box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15);
+   }
+   
+   /* Terminal Status Badges */
+   .badge-available {
+       background-color: rgba(16, 185, 129, 0.15);
+       color: #34d399;
+       border: 1px solid rgba(16, 185, 129, 0.3);
+   }
+   .badge-inuse {
+       background-color: rgba(245, 158, 11, 0.15);
+       color: #fbbf24;
+       border: 1px solid rgba(245, 158, 11, 0.3);
+   }
+   .badge-maintenance {
+       background-color: rgba(239, 68, 68, 0.15);
+       color: #f87171;
+       border: 1px solid rgba(239, 68, 68, 0.3);
+   }
+   
+   /* Glowing Animations for Active Terminals */
+   @keyframes pulseGlow {
+       0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+       70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+       100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+   }
+   .terminal-active-glow {
+       animation: pulseGlow 2s infinite;
+   }
+   
+   /* Form Inputs Focus States */
+   input, select, textarea {
+       background-color: var(--bg-input) !important;
+       border-color: var(--border-color) !important;
+       color: var(--text-main) !important;
+       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+   }
+   input:focus, select:focus, textarea:focus {
+       border-color: var(--accent-indigo) !important;
+       box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+       outline: none;
+   }
+   
+   /* Modal Backdrop Blur */
+   .modal-backdrop {
+       background-color: rgba(15, 23, 42, 0.8);
+       backdrop-filter: blur(5px);
+   }

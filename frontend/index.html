@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech Cyber Cafe Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex justify-between items-center shadow-md">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('homeView')">
+            <div class="bg-indigo-600 p-2 rounded-xl text-white font-bold text-xl shadow-lg">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-wider text-indigo-400">PRIMETECH</h1>
+                <p class="text-xs text-slate-400">Cyber Cafe Management System</p>
+            </div>
+        </div>
+        <div id="navUserBadge" class="hidden flex items-center space-x-4">
+            <span id="navUserName" class="text-sm font-medium text-slate-300"></span>
+            <button type="button" onclick="logoutUser()" aria-label="Sign out" class="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1.5 rounded-lg transition font-semibold shadow">
+                <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign out
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER VIEW AREA -->
+    <main class="flex-grow p-6 max-w-7xl mx-auto w-full">
+
+        <!-- 1. HOME LANDING PAGE -->
+        <section id="homeView" class="view-section space-y-8 py-10">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="bg-indigo-900/60 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-700">PrimeTech Cyber Cafe Management System</span>
+                <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight">Welcome to PrimeTech Cyber Cafe</h2>
+                <p class="text-slate-400 text-base">Sign in to manage system users, customers, computers, internet sessions, service payments, and daily business reports.</p>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+                <!-- Admin Card -->
+                <div onclick="openLoginModal('admin')" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-indigo-500 transition cursor-pointer shadow-xl group">
+                    <div class="bg-indigo-600/20 text-indigo-400 w-12 h-12 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Admin Portal</h3>
+                    <p class="text-slate-400 text-sm mb-4">Manage staff accounts, computer status and hourly rates, service prices, and business reports.</p>
+                    <span class="text-indigo-400 text-sm font-semibold flex items-center">Login as Admin <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i></span>
+                </div>
+
+                <!-- Attendant Card -->
+                <div onclick="openLoginModal('attendant')" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-emerald-500 transition cursor-pointer shadow-xl group">
+                    <div class="bg-emerald-600/20 text-emerald-400 w-12 h-12 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Attendant Desk</h3>
+                    <p class="text-slate-400 text-sm mb-4">Register and manage customers, track computer sessions, and record printing and document-service payments.</p>
+                    <span class="text-emerald-400 text-sm font-semibold flex items-center">Login as Attendant <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i></span>
+                </div>
+
+                <!-- Customer Card -->
+                <div onclick="openLoginModal('customer')" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-amber-500 transition cursor-pointer shadow-xl group">
+                    <div class="bg-amber-600/20 text-amber-400 w-12 h-12 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Customer Terminal</h3>
+                    <p class="text-slate-400 text-sm mb-4">Log in to your assigned PC terminal, check wallet balance, and submit document print requests.</p>
+                    <span class="text-amber-400 text-sm font-semibold flex items-center">Customer Login <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ADMIN DASHBOARD -->
+        <section id="adminView" class="view-section hidden space-y-6">
+            <div class="flex justify-between items-center bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div>
+                    <h2 class="text-2xl font-bold text-indigo-400">Admin Control Center</h2>
+                    <p class="text-slate-400 text-sm">Manage staff attendants and review cafe financials.</p>
+                </div>
+                <button onclick="loadAdminReports()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition shadow">
+                    <i class="fa-solid fa-rotate mr-2"></i> Refresh Reports
+                </button>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <p class="text-slate-400 text-xs uppercase font-bold">Total Revenue</p>
+                    <h3 id="adminTotalRev" class="text-2xl font-extrabold text-emerald-400 mt-1">Ksh 0.00</h3>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <p class="text-slate-400 text-xs uppercase font-bold">Selected Day Payments</p>
+                    <h3 id="adminTodayRev" class="text-2xl font-extrabold text-indigo-400 mt-1">Ksh 0.00</h3>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <p class="text-slate-400 text-xs uppercase font-bold">Active Sessions</p>
+                    <h3 id="adminActiveSess" class="text-2xl font-extrabold text-amber-400 mt-1">0</h3>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <p class="text-slate-400 text-xs uppercase font-bold">Total Transactions</p>
+                    <h3 id="adminTotalTrans" class="text-2xl font-extrabold text-purple-400 mt-1">0</h3>
+                </div>
+            </div>
+
+            <!-- Register Attendant Form -->
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-user-plus text-indigo-400 mr-2"></i> Register New Staff Attendant</h3>
+                <form id="attendantRegForm" onsubmit="registerAttendant(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="attFullName" placeholder="Full Name" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="attUsername" placeholder="Username" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                    <input type="password" id="attPassword" placeholder="Password" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="attPhone" placeholder="Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                    <select id="attShift" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                        <option value="Morning">Morning Shift</option>
+                        <option value="Afternoon">Afternoon Shift</option>
+                        <option value="Evening">Evening Shift</option>
+                    </select>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-2.5 text-sm transition shadow">Register Attendant</button>
+                </form>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white">System Users</h3>
+                <div id="adminAttendantsList" class="overflow-x-auto"></div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white">Computer Management</h3>
+                <form id="computerForm" onsubmit="createComputer(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <input id="computerName" placeholder="Computer name" required maxlength="50" class="rounded-xl px-4 py-2.5 text-sm">
+                    <input id="computerIp" placeholder="IP address (optional)" maxlength="45" class="rounded-xl px-4 py-2.5 text-sm">
+                    <input id="computerRate" type="number" min="0.01" step="0.01" placeholder="Hourly rate (Ksh)" required class="rounded-xl px-4 py-2.5 text-sm">
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-2.5 text-sm">Add Computer</button>
+                </form>
+                <div id="adminTerminalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white">Services and Prices</h3>
+                <form id="serviceForm" onsubmit="saveService(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <input id="serviceId" type="hidden">
+                    <input id="serviceName" placeholder="Service name" required maxlength="100" class="rounded-xl px-4 py-2.5 text-sm">
+                    <input id="serviceUnit" placeholder="Unit (page, job, etc.)" required maxlength="30" class="rounded-xl px-4 py-2.5 text-sm">
+                    <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Price per unit (Ksh)" required class="rounded-xl px-4 py-2.5 text-sm">
+                    <select id="serviceStatus" class="rounded-xl px-4 py-2.5 text-sm">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <button id="serviceSaveButton" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-2.5 text-sm">Add Service</button>
+                </form>
+                <div id="adminServicesGrid" class="overflow-x-auto"></div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <h3 class="text-lg font-bold text-white">Reports</h3>
+                    <div class="flex gap-2">
+                        <input id="reportDate" type="date" class="rounded-xl px-3 py-2 text-sm">
+                        <button onclick="loadAdminReports()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm">Run Reports</button>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-slate-300 mb-2">Daily Transactions</h4>
+                    <div id="dailyTransactionsReport" class="overflow-x-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div><h4 class="font-semibold text-slate-300 mb-2">Sales by Service</h4><div id="salesReport" class="overflow-x-auto"></div></div>
+                    <div><h4 class="font-semibold text-slate-300 mb-2">Payments by Method</h4><div id="paymentsReport" class="overflow-x-auto"></div></div>
+                    <div><h4 class="font-semibold text-slate-300 mb-2">Service Sales</h4><div id="serviceReport" class="overflow-x-auto"></div></div>
+                    <div><h4 class="font-semibold text-slate-300 mb-2">Computer Usage</h4><div id="computerUsageReport" class="overflow-x-auto"></div></div>
+                    <div><h4 class="font-semibold text-slate-300 mb-2">Internet Sessions</h4><div id="sessionsReport" class="overflow-x-auto"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ATTENDANT DASHBOARD -->
+        <section id="attendantView" class="view-section hidden space-y-6">
+            <div class="flex justify-between items-center bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                <div>
+                    <h2 class="text-2xl font-bold text-emerald-400">Attendant Workstation</h2>
+                    <p class="text-slate-400 text-sm">Register customers, top-up wallets, and manage terminal sessions.</p>
+                </div>
+                <button onclick="loadTerminals()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition shadow">
+                    <i class="fa-solid fa-desktop mr-2"></i> Refresh Terminals
+                </button>
+            </div>
+
+            <!-- Customer Registration Form -->
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-user-plus text-emerald-400 mr-2"></i> Register New Customer & Initial Deposit</h3>
+                <form id="customerRegForm" onsubmit="registerCustomer(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="custFullName" placeholder="Customer Full Name" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="custUsername" placeholder="Username" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="custPhone" placeholder="Phone Number" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    <input type="password" id="custPin" placeholder="Customer password / PIN (min 4)" minlength="4" required autocomplete="new-password" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    <input type="number" id="custDeposit" placeholder="Initial Deposit (Ksh)" value="0" min="0" step="0.01" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl py-2.5 text-sm transition shadow">Create Customer Account</button>
+                </form>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-wallet text-emerald-400 mr-2"></i> Top Up Customer Wallet</h3>
+                    <form id="walletTopUpForm" onsubmit="topUpCustomer(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="topUpCustomerId" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="">Select customer</option>
+                        </select>
+                        <input type="number" id="topUpAmount" placeholder="Amount (Ksh)" min="0.01" step="0.01" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                        <select id="topUpPaymentMethod" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Cash">Cash</option>
+                            <option value="M-Pesa">M-Pesa</option>
+                        </select>
+                        <button type="submit" class="md:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl py-2.5 text-sm transition shadow">Add Wallet Credit</button>
+                    </form>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-clock text-indigo-400 mr-2"></i> Start PC Session</h3>
+                    <form id="startSessionForm" onsubmit="startPcSession(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="sessionTerminalId" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                            <option value="">Select available PC</option>
+                        </select>
+                        <select id="sessionCustomerId" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                            <option value="">Select customer</option>
+                        </select>
+                        <input type="number" id="sessionMinutes" value="60" min="1" required placeholder="Minutes" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                        <button type="submit" class="md:col-span-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-2.5 text-sm transition shadow">Start Session (deducts from wallet)</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Terminals Status Grid -->
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-server text-emerald-400 mr-2"></i> PC Terminals Live Status</h3>
+                    <button type="button" onclick="loadTerminals()" class="text-emerald-400 hover:text-white text-sm"><i class="fa-solid fa-rotate mr-1"></i> Refresh</button>
+                </div>
+                <div id="terminalsGrid" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Dynamic Terminals Injected Here -->
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white">Customer Accounts and Transaction History</h3>
+                <div id="customerManagementTable" class="overflow-x-auto"></div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white">Printing and Other Services — Billing and Payment</h3>
+                <form id="serviceSaleForm" onsubmit="recordServiceSale(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <select id="serviceSaleService" required class="rounded-xl px-4 py-2.5 text-sm">
+                        <option value="">Select service</option>
+                    </select>
+                    <select id="serviceSaleCustomer" class="rounded-xl px-4 py-2.5 text-sm">
+                        <option value="">Walk-in customer</option>
+                    </select>
+                    <input id="serviceSaleQuantity" type="number" min="1" value="1" required class="rounded-xl px-4 py-2.5 text-sm" aria-label="Quantity">
+                    <select id="serviceSalePayment" required class="rounded-xl px-4 py-2.5 text-sm">
+                        <option value="Cash">Cash</option>
+                        <option value="M-Pesa">M-Pesa</option>
+                    </select>
+                    <input id="serviceSaleReference" placeholder="M-Pesa reference (optional)" maxlength="100" class="rounded-xl px-4 py-2.5 text-sm">
+                    <button class="md:col-span-5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl py-2.5 text-sm">Record Service Payment</button>
+                </form>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-print text-amber-400 mr-2"></i> Print Order Queue</h3>
+                    <button type="button" onclick="loadPrintOrders()" class="text-amber-400 hover:text-white text-sm"><i class="fa-solid fa-rotate mr-1"></i> Refresh</button>
+                </div>
+                <div id="printOrdersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-slate-400 text-sm">Loading print orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CUSTOMER DASHBOARD -->
+        <section id="customerView" class="view-section hidden space-y-6">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 id="custWelcomeName" class="text-2xl font-bold text-amber-400">Welcome, Customer</h2>
+                    <p class="text-slate-400 text-sm">Manage your active sessions and document print requests.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-700 px-6 py-3 rounded-xl flex items-center space-x-4">
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-bold">Wallet Balance</p>
+                        <h3 id="custWalletDisplay" class="text-xl font-black text-emerald-400">Ksh 0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Order Submission -->
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-print text-amber-400 mr-2"></i> Submit Document Print Request</h3>
+                <form id="printOrderForm" onsubmit="submitPrintOrder(event)" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <input type="text" id="printDocName" placeholder="Document Name (e.g. Resume.pdf)" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    <input type="number" id="printPages" placeholder="Page Count" value="1" min="1" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    <input type="number" id="printCopies" placeholder="Copies" value="1" min="1" required class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    <select id="printColor" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                        <option value="Black & White">Black & White (Ksh 10/pg)</option>
+                        <option value="Color">Color (Ksh 25/pg)</option>
+                    </select>
+                    <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl py-2.5 text-sm transition shadow">Submit Print Order</button>
+                </form>
+            </div>
+        </section>
+
+        <div id="customerHistoryModal" class="hidden fixed inset-0 bg-black/70 items-center justify-center p-4 z-40">
+            <div class="bg-slate-800 border border-slate-700 w-full max-w-3xl rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 id="customerHistoryTitle" class="text-xl font-bold">Customer Transaction History</h3>
+                    <button type="button" onclick="closeCustomerHistory()" class="text-slate-300 hover:text-white">Close</button>
+                </div>
+                <div id="customerHistoryRows" class="max-h-96 overflow-auto"></div>
+            </div>
+        </div>
+        <div id="customerEditModal" class="hidden fixed inset-0 bg-black/70 items-center justify-center p-4 z-40">
+            <form id="customerEditForm" onsubmit="saveCustomerDetails(event)" class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 space-y-4">
+                <h3 class="text-xl font-bold">Edit Customer</h3>
+                <input id="editCustomerId" type="hidden">
+                <label class="block text-sm">Full name
+                    <input id="editCustomerName" required maxlength="100" class="mt-1 w-full rounded-xl px-4 py-2.5 text-sm">
+                </label>
+                <label class="block text-sm">Phone number
+                    <input id="editCustomerPhone" maxlength="20" class="mt-1 w-full rounded-xl px-4 py-2.5 text-sm">
+                </label>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeCustomerEdit()" class="border border-slate-600 px-4 py-2 rounded-lg">Cancel</button>
+                    <button class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg">Save changes</button>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 space-y-6 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="text-center">
+                <h3 id="modalTitle" class="text-2xl font-bold text-white">System Login</h3>
+                <p class="text-slate-400 text-sm mt-1">Enter your credentials to access your portal</p>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <input type="hidden" id="loginRoleInput">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Username</label>
+                    <input type="text" id="loginUsername" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Password / PIN</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-4 pr-12 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                        <button type="button" id="toggleLoginPassword" onclick="toggleLoginPasswordVisibility()" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 px-4 text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-3 text-sm transition shadow-lg">Authenticate</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="api-client.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>

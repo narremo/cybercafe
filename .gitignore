@@ -1,0 +1,7 @@
+.runtime/
+.vscode/
+.env
+.env.*
+*.log
+*.sqlite
+*.db
